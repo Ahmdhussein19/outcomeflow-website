@@ -1,26 +1,30 @@
 @import "tailwindcss";
+@import "../../platform-dashboard-kit/src/styles/platform-tokens.css";
+@import "./landing.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@source "../../platform-dashboard-kit/src/**/*.{ts,tsx}";
+@source "../**/*.{ts,tsx}";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Keep landing page on its own canvas — platform-tokens @layer base targets body */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans, "DM Sans", sans-serif);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Re-scope platform base styles to the embedded dashboard only */
+@layer base {
+  .platform-frame-root.dark,
+  .platform-frame-root.dark *,
+  .platform-frame-root.dark *::before,
+  .platform-frame-root.dark *::after {
+    @apply border-border outline-ring/50;
+  }
+
+  .platform-frame-root.dark .font-mono {
+    letter-spacing: 0em;
+  }
 }

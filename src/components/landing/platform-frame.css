@@ -1,0 +1,98 @@
+/* Product frame — layout containment; kit spacing comes from Tailwind utilities */
+
+.platform-frame-root {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.platform-frame-root.dark {
+  color-scheme: dark;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans, "DM Sans", sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.platform-frame-root .platform-frame-shell {
+  flex: 1 1 auto;
+  min-height: 0 !important;
+  height: 100%;
+  width: 100%;
+}
+
+.platform-frame-root .platform-frame-shell > aside {
+  flex-shrink: 0;
+}
+
+.platform-frame-root .platform-frame-shell > .flex.min-w-0.flex-1.flex-col {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Undo landing-page rules that leak into the embedded shell */
+.platform-frame-root nav {
+  position: static;
+  top: auto;
+  z-index: auto;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: unset;
+  border-bottom: unset;
+}
+
+.frame-body--embed {
+  display: flex;
+  flex-direction: column;
+}
+
+.frame-body--embed .platform-frame-root {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.frame-body--embed .platform-frame-root,
+.frame-body--embed .platform-frame-root * {
+  pointer-events: auto;
+}
+
+.frame-body--embed .platform-frame-root .overflow-y-auto {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-field) transparent;
+}
+
+.frame-body--embed .platform-frame-root .overflow-y-auto::-webkit-scrollbar {
+  width: 6px;
+}
+
+.frame-body--embed .platform-frame-root .overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.frame-body--embed .platform-frame-root .overflow-y-auto::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: var(--border-field);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-body--embed .platform-frame-root .overflow-y-auto {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --frame-max: 100%;
+    --frame-min-height: 560px;
+  }
+
+  .frame-body--embed {
+    aspect-ratio: 4 / 3;
+  }
+}

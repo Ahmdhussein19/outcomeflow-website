@@ -1,0 +1,1552 @@
+---
+alwaysApply: true
+---
+
+---
+alwaysApply: true
+---
+
+---
+trigger: always_on
+---
+
+---
+name: Outcomeflow-Linear-design-system
+description: "A dark-first venture program management platform built on the Linear design foundation. Two density modes: dashboard (compact, enterprise) and default (marketing/onboarding). Base dark surfaces run near-black (#010102) with a faint blue tint, using a four-step surface ladder (#0f1011 → #141516 → #18191a → #191a1b) and hairline borders (#23252a → #34343a → #3e3e44) for depth. Light mode uses inverse tokens on near-white surfaces. The single chromatic accent is primary blue (#0070f3) — reserved for brand mark, primary CTA, focus rings, and link emphasis; inverted neutral tokens own sidebar active states. Typography runs DM Sans for all UI and body copy, DM Mono for labels, captions, data, IDs, and status indicators."
+---
+
+# Outcomeflow — Design System
+
+---
+
+## Colors
+
+### Base (Linear Foundation)
+
+colors-base:
+  primary: "#0070f3"
+  primary-hover: "#3291ff"
+  primary-focus: "#0070f3"
+  on-primary: "#ffffff"
+  ink: "#f7f8f8"
+  ink-soft: "#171717 light / #ededed dark"
+  ink-muted: "#d0d6e0"
+  ink-subtle: "#8a8f98"
+  ink-tertiary: "#62666d"
+  canvas: "#010102"
+  inverse-canvas: "#ffffff"
+  inverse-ink: "#000000"
+
+### Dark Mode
+
+colors-dark:
+  bg: "#010102"
+  surface-sidebar: "#0f1011"
+  surface-header: "#0f1011"
+  surface-card: "#0f1011"
+  surface-card-alt: "#141516"
+  surface-icon: "#18191a"
+  surface-field: "#0f1011"
+  surface-button: "#141516"
+  surface-button-hover: "#18191a"
+  surface-row-hover: "#18191a"
+  border-subtle: "#23252a"
+  border-header: "#23252a"
+  border-card: "#23252a"
+  border-field: "#34343a"
+  border-button: "#23252a"
+  border-icon: "#34343a"
+  border-active: "#3e3e44"
+  text-primary: "#f7f8f8"
+  text-secondary: "#8a8f98"
+  text-muted: "#62666d"
+  accent: "#0070f3"
+  accent-hover: "#3291ff"
+  accent-focus: "#0070f3"
+  accent-on: "#ffffff"
+
+### Light Mode
+
+colors-light:
+  bg: "#f5f6f6"
+  surface-sidebar: "#ffffff"
+  surface-header: "#ffffff"
+  surface-card: "#ffffff"
+  surface-card-alt: "#ffffff"
+  surface-field: "#ffffff"
+  surface-button: "#ffffff"
+  surface-button-hover: "#f5f6f6"
+  surface-row-hover: "#f8f9f9"
+  border-subtle: "#e0e0e0"
+  border-default: "#e0e0e0"
+  border-card: "#e0e0e0"
+  border-card-alt: "#e0e0e0"
+  border-field: "#e0e0e0"
+  border-button: "#e0e0e0"
+  border-active: "#000000"
+  text-primary: "#000000"
+  text-secondary: "rgba(0, 0, 0, 0.50)"
+  text-muted: "rgba(0, 0, 0, 0.30)"
+  accent: "#0070f3"
+  accent-hover: "#3291ff"
+  accent-focus: "#0070f3"
+  accent-on: "#ffffff"
+
+### Light Mode Surface Hierarchy
+
+Light mode uses three layers inside the app shell:
+
+- **Shell chrome** (`surface-sidebar`, `surface-header`): pure white `#ffffff` — sidebar and top bar backgrounds
+- **Workspace canvas** (`bg`): `#f5f6f6` — scrollable content area behind cards and tables
+- **Workspace components** (`surface-card`, `surface-card-alt`, `surface-field`, `surface-button`, `popover`): pure white `#ffffff` — KPI cards, data tables, inputs, dialogs, and list tiles
+
+Shell chrome stays white; workspace content sits on the gray canvas with white elevated surfaces.
+
+### Semantic
+
+colors-semantic:
+  success: "#27a644"
+  success-subtle: "rgba(39, 166, 68, 0.12)"
+  up: "#27a644"
+  up-subtle: "rgba(39, 166, 68, 0.12)"
+  down: "#CF202F"
+  down-subtle: "rgba(207, 32, 47, 0.12)"
+  warning: "#F5A623"
+  warning-soft: "#FFEFCF"
+  warning-deep: "#AB570A"
+  warning-subtle: "rgba(245, 166, 35, 0.12)"
+  error: "#EE0000"
+  error-soft: "#F7D4D6"
+  error-deep: "#C50000"
+  error-subtle: "rgba(238, 0, 0, 0.12)"
+  overlay: "#000000"
+
+### Semantic Color Notes
+
+- `semantic-success` / `semantic-up` share #27a644 — same hex, separate roles. success = UI state (buttons, badges). up = data signal (KPI icons, chart legends).
+- `semantic-down` (#CF202F) — negative delta, at risk. KPI icons and chart legends only.
+- `semantic-warning` (#F5A623) — pending, approaching deadline.
+- `semantic-error` (#EE0000) — system errors, destructive actions, form validation.
+- soft/deep variants — light mode only. subtle (alpha) variants — dark mode only.
+- Semantic colors never used as button backgrounds or decorative fills.
+- primary blue (#0070f3) is the only interactive accent inside the app shell — used for brand mark, primary CTA, focus rings, and link emphasis.
+
+### Chart Colors
+
+chart-dark:
+  series-1: "#52a8ff"
+  series-2: "#00C2A8"
+  series-3: "#F97316"
+  series-4: "#38BDF8"
+  series-1-subtle: "rgba(82, 168, 255, 0.15)"
+  series-2-subtle: "rgba(0, 194, 168, 0.15)"
+  series-3-subtle: "rgba(249, 115, 22, 0.15)"
+  series-4-subtle: "rgba(56, 189, 248, 0.15)"
+
+chart-light:
+  series-1: "#0070f3"
+  series-2: "#0E7490"
+  series-3: "#C2410C"
+  series-4: "#0369A1"
+  series-1-subtle: "rgba(0, 112, 243, 0.10)"
+  series-2-subtle: "rgba(14, 116, 144, 0.10)"
+  series-3-subtle: "rgba(194, 65, 12, 0.10)"
+  series-4-subtle: "rgba(3, 105, 161, 0.10)"
+
+---
+
+## Typography
+
+Font stack: DM Sans (all UI, body, display) + DM Mono (labels, captions, data, codes, status)
+
+Load:
+```html
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+```
+
+typography:
+  display-xl:
+    fontFamily: "'DM Sans', sans-serif"
+    fontSize: 56px
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: -1.5px
+  display-lg:
+    fontFamily: "'DM Sans', sans-serif"
+    fontSize: 40px
+    fontWeight: 700
+    lineHeight: 1.10
+    letterSpacing: -1.0px
+  display-md:
+    fontFamily: "'DM Sans', sans-serif"
+    fontSize: 28px
+    fontWeight: 600
+    lineHeight: 1.15
+    letterSpacing: -0.5px
+  title-lg:
+    fontFamily: "'DM Sans', sans-serif"
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 1.20
+    letterSpacing: -0.3px
+  title-md:
+    fontFamily: "'DM Sans', sans-serif"
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 1.30
+    letterSpacing: 0
+  body-lg:
+    fontFamily: "'DM Sans', sans-serif"
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.70
+    letterSpacing: 0
+  body:
+    fontFamily: "'DM Sans', sans-serif"
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.70
+    letterSpacing: 0
+  body-sm:
+    fontFamily: "'DM Sans', sans-serif"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.60
+    letterSpacing: 0
+  button:
+    fontFamily: "'DM Sans', sans-serif"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.20
+    letterSpacing: 0
+  label:
+    fontFamily: "'DM Mono', monospace"
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 1.50
+    letterSpacing: 0
+    textTransform: none
+  caption:
+    fontFamily: "'DM Mono', monospace"
+    fontSize: 11px
+    fontWeight: 500
+    lineHeight: 1.50
+    letterSpacing: 0
+    textTransform: none
+  number:
+    fontFamily: "'DM Mono', monospace"
+    fontSize: 18px
+    fontWeight: 500
+    lineHeight: 1.40
+    letterSpacing: 0
+  mono:
+    fontFamily: "'DM Mono', monospace"
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.60
+    letterSpacing: 0
+
+### Typography Rules
+- DM Mono for: labels, captions, section numbers, IDs, status tags, numeric data, KPI values, code blocks
+- DM Sans for everything else
+- DM Mono uses normal sentence case — no `uppercase` transform on labels, captions, table headers, or badges
+- Global `.font-mono` letter-spacing is `0` (defined in `src/index.css`); do not add wide tracking utilities on mono text
+- Never set "Gorcel" or "Outcomeflow" wordmarks in all-caps
+- Never use any font outside DM Sans / DM Mono
+
+---
+
+## Spacing
+
+Two density modes. Dashboard is the primary app shell density. Default is for onboarding, marketing, and empty states.
+
+### Dashboard Density (primary)
+
+spacing-dashboard:
+  xxs: 2px
+  xs: 4px
+  sm: 6px
+  base: 8px
+  md: 10px
+  lg: 12px
+  xl: 14px
+  2xl: 16px
+  3xl: 20px
+  4xl: 24px
+
+### Default Density
+
+spacing-default:
+  xxs: 4px
+  xs: 8px
+  sm: 12px
+  base: 16px
+  md: 20px
+  lg: 24px
+  xl: 32px
+  xxl: 40px
+  xxxl: 48px
+  section: 64px
+  section-lg: 96px
+
+### Layout Tokens
+
+layout:
+  sidebar-width: 244px
+  sidebar-collapsed-width: 56px
+  header-height: 60px
+  tabs-height: 40px
+  content-padding-x: 20px
+  content-padding-y: 16px
+  section-gap: 12px
+  grid-gap: 12px
+  card-inner-gap: 16px
+  metric-grid-gap: 10px
+  signals-stack-gap: 10px
+
+---
+
+## Border Radius
+
+Differentiated by surface size — large surfaces use lg, small controls use sm.
+
+rounded:
+  none: 0px
+  xs: 2px
+  sm: 6px
+  lg: 8px
+  full: 9999px
+
+### Usage Rules
+- Large surfaces (cards, panels, modals): `{rounded.lg}` 8px
+- Buttons and search fields: `{rounded.sm}` 6px, `h-8` (32px) — dashboard shell density
+- Other small controls (badges, icon boxes): `{rounded.sm}` 6px
+- Logo mark and accent squares: `{rounded.none}` 0px
+- Progress bars and status pills only: `{rounded.full}` 9999px
+- No `border-radius: 50%` — circles banned in brand system
+- Never exceed 8px on any element
+
+---
+
+## Elevation & Depth
+
+Two mechanisms depending on surface darkness:
+
+1. **Surface color lift** — for default density and light mode
+2. **Atmospheric blur shadow** — for dashboard density dark mode where surface lift is imperceptible
+
+### Surface Ladder
+
+| Level | Dark | Light | Use |
+|---|---|---|---|
+| 0 — App | `#010102` | `#f5f6f6` | Page background |
+| 1 — Sidebar/Header | `#0f1011` | `rgba(245,246,246,0.92)` | Sidebar, Header |
+| 2 — Card | `#0f1011` | `#f6f7f7` | Cards, panels |
+| 3 — Card alt | `#141516` | `#ffffff` | Elevated cards |
+| 4 — Icon | `#18191a` | — | Icon containers |
+| 5 — Field | `#0f1011` | `#ffffff` | Inputs, fields |
+| 6 — Button | `#141516` | `#ffffff` | Ghost buttons |
+
+### Shadows
+
+shadows:
+  card-dark: "0 18px 64px rgba(0, 0, 0, 0.56)"
+  card-light: "0 18px 64px rgba(15, 23, 42, 0.06)"
+  inner-subtle: "inset 0 1px 0 rgba(255, 255, 255, 0.022)"
+  inner-sidebar-dark: "inset 0 1px 0 rgba(255, 255, 255, 0.026)"
+  focus: "0 0 0 2px #0070f3"
+
+### Rules
+- `shadow-card-dark` — dashboard density dark mode cards only
+- `shadow-card-light` — dashboard density light mode cards only
+- `shadow-inner-subtle` — top edge highlight on dark elevated surfaces
+- `shadow-focus` — keyboard focus ring, accessibility only
+- No other blur shadows permitted
+
+---
+
+## Borders & Dividers
+
+### Dark Mode
+
+borders-dark:
+  sidebar: "1px solid #23252a"
+  header: "1px solid #23252a"
+  card: "1px solid #23252a"
+  field: "1px solid #34343a"
+  button: "1px solid #23252a"
+  icon: "1px solid #34343a"
+  active: "1px solid #3e3e44"
+  divider: "0.5px solid #23252a"
+
+### Light Mode
+
+borders-light:
+  sidebar: "1px solid #e0e0e0"
+  header: "1px solid #e0e0e0"
+  card: "1px solid #e0e0e0"
+  card-alt: "1px solid #e0e0e0"
+  field: "1px solid #e0e0e0"
+  button: "1px solid #e0e0e0"
+  active: "1px solid #000000"
+  divider: "0.5px solid #e0e0e0"
+
+---
+
+## shadcn Theme Mapping
+
+```css
+:root {
+  --background: #f5f6f6;
+  --foreground: #000000;
+  --card: #f6f7f7;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #0070f3;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f7f7;
+  --secondary-foreground: #000000;
+  --muted: #f6f7f7;
+  --muted-foreground: rgba(0, 0, 0, 0.50);
+  --accent: #f6f7f7;
+  --accent-foreground: #000000;
+  --destructive: #EE0000;
+  --destructive-foreground: #ffffff;
+  --border: #e0e0e0;
+  --input: #e0e0e0;
+  --ring: #0070f3;
+  --radius: 6px;
+}
+
+.dark {
+  --background: #010102;
+  --foreground: #f7f8f8;
+  --card: #0f1011;
+  --card-foreground: #f7f8f8;
+  --popover: #141516;
+  --popover-foreground: #f7f8f8;
+  --primary: #0070f3;
+  --primary-foreground: #ffffff;
+  --secondary: #141516;
+  --secondary-foreground: #f7f8f8;
+  --muted: #18191a;
+  --muted-foreground: #8a8f98;
+  --accent: #191a1b;
+  --accent-foreground: #f7f8f8;
+  --destructive: #EE0000;
+  --destructive-foreground: #f7f8f8;
+  --border: #23252a;
+  --input: #23252a;
+  --ring: #0070f3;
+  --radius: 6px;
+}
+```
+
+---
+
+## Layout System
+
+### App Shell Structure
+
+```
+┌─────────────────────────────────────────────────────┐
+│                  TOP BAR (60px)                      │
+├──────────────┬──────────────────────────────────────┤
+│              │        SUB-NAV TABS (40px)            │
+│   SIDEBAR    ├──────────────────────────────────────┤
+│   (244px)    │                                      │
+│              │   CONTENT CANVAS (full-width)        │
+│              │   px-[20px] py-[16px]               │
+│              │   Bento grid: gap-[12px]            │
+│              │   No max-width / centering          │
+└──────────────┴──────────────────────────────────────┘
+```
+
+---
+
+## Components
+
+### Buttons
+
+All interactive buttons use shadcn/ui `Button` from `src/components/ui/button.tsx` with dashboard shell sizing (`h-8`, `rounded-sm`) and `font-normal` (400) weight — never semibold or bolder. Use component `variant` and `size` props — do not hand-roll raw `<button>` elements or override button font weight above 400.
+
+button-variants:
+  ink: "Inverted neutral shell primary — `variant=\"ink\"` (`bg-ink-soft text-background`, hover opacity 0.88). Use for top bar CTAs, dialog confirms, empty-state actions, and page primary actions."
+  default: "Primary blue accent — `variant=\"default\"` (`bg-primary`). Use for brand-accent moments only (links emphasis, rare accent submits)."
+  outline: "Secondary — `variant=\"outline\"`. Cancel, back, filters, pagination."
+  ghost: "Tertiary — `variant=\"ghost\"`. Inline table actions, low-emphasis controls."
+  destructive: "Destructive confirm — `variant=\"destructive\"`."
+
+button-primary:
+  implementation: "`Button variant=\"ink\"` (default `h-8 rounded-sm`)"
+  backgroundColor: "{colors-base.ink-soft}"
+  textColor: "var(--background)"
+  typography: "{typography.button}"
+  rounded: "{rounded.sm}" 6px
+  padding: "8px 14px"
+  height: 36px (h-8 token)
+  hover: opacity 0.88
+  active: opacity 0.75
+  note: "Inverted neutral — not primary blue. Prefer `AdminPrimaryButton` wrapper or `Button variant=\"ink\"` directly."
+
+button-primary-disabled:
+  implementation: "`Button variant=\"ink\" disabled`"
+  opacity: 0.5
+
+button-secondary-dark:
+  implementation: "`Button variant=\"outline\"`"
+  rounded: "{rounded.sm}" 6px
+  height: 36px (h-8 token)
+  hover: backgroundColor surface-button-hover
+
+button-secondary-light:
+  implementation: "`Button variant=\"outline\"`"
+
+button-ghost-dark:
+  implementation: "`Button variant=\"ghost\"`"
+  rounded: "{rounded.sm}" 6px
+  height: 36px (h-8 token)
+
+button-ghost-light:
+  implementation: "`Button variant=\"ghost\"`"
+
+button-icon-dark:
+  implementation: "`Button variant=\"outline\" size=\"icon\"`"
+  rounded: "{rounded.sm}" 6px
+  width: 36px (size-8)
+  height: 36px (size-8)
+  iconSize: 16px
+
+button-icon-light:
+  implementation: "`Button variant=\"outline\" size=\"icon\"`"
+
+button-icon-sm-dark:
+  implementation: "`Button variant=\"ghost\" size=\"icon-sm\"`"
+  width: 36px (size-8)
+  height: 36px (size-8)
+  iconSize: 14px
+
+button-icon-sm-light:
+  implementation: "`Button variant=\"ghost\" size=\"icon-sm\"`"
+
+### Cards
+
+card-dark:
+  backgroundColor: "{colors-dark.surface-card}"
+  border: "{borders-dark.card}"
+  rounded: "{rounded.lg}" 8px
+  padding: "16px"
+  shadow: "{shadows.card-dark}"
+  innerHighlight: "{shadows.inner-subtle}"
+
+card-dark-alt:
+  backgroundColor: "{colors-dark.surface-card-alt}"
+  border: "{borders-dark.card}"
+  rounded: "{rounded.lg}" 8px
+  padding: "16px"
+  shadow: "{shadows.card-dark}"
+
+card-light:
+  backgroundColor: "{colors-light.surface-card}"
+  border: "{borders-light.card}"
+  rounded: "{rounded.lg}" 8px
+  padding: "16px"
+  shadow: "{shadows.card-light}"
+
+card-light-alt:
+  backgroundColor: "{colors-light.surface-card-alt}"
+  border: "{borders-light.card-alt}"
+  rounded: "{rounded.lg}" 8px
+  padding: "16px"
+  shadow: "{shadows.card-light}"
+
+card-compact-dark:
+  backgroundColor: "{colors-dark.surface-card}"
+  border: "{borders-dark.card}"
+  rounded: "{rounded.lg}" 8px
+  padding: "12px"
+  shadow: "{shadows.card-dark}"
+
+card-compact-light:
+  backgroundColor: "{colors-light.surface-card}"
+  border: "{borders-light.card}"
+  rounded: "{rounded.lg}" 8px
+  padding: "12px"
+  shadow: "{shadows.card-light}"
+
+card-accent:
+  backgroundColor: "{colors.volt}"
+  textColor: "{colors.accent-on}"
+  rounded: "{rounded.lg}" 8px
+  padding: "16px"
+
+### KPI Card
+
+kpi-card-dark:
+  backgroundColor: "{colors-dark.surface-card}"
+  border: "{borders-dark.card}"
+  rounded: "{rounded.lg}" 8px
+  padding: "12px"
+  shadow: "{shadows.card-dark}"
+  label:
+    typography: "{typography.caption}" DM Mono
+    textColor: "{colors-dark.text-secondary}"
+  value:
+    typography: "{typography.number}" DM Mono
+    textColor: "{colors-dark.text-primary}"
+  delta-up:
+    typography: "{typography.caption}" DM Mono
+    textColor: "{colors-semantic.up}"
+  delta-down:
+    typography: "{typography.caption}" DM Mono
+    textColor: "{colors-semantic.down}"
+  icon:
+    size: 16px
+    strokeWidth: 1.5px
+    color: text-muted
+
+kpi-card-light:
+  backgroundColor: "{colors-light.surface-card}"
+  border: "{borders-light.card}"
+  rounded: "{rounded.lg}" 8px
+  padding: "12px"
+  shadow: "{shadows.card-light}"
+  label:
+    typography: "{typography.caption}" DM Mono
+    textColor: "{colors-light.text-secondary}"
+  value:
+    typography: "{typography.number}" DM Mono
+    textColor: "{colors-light.text-primary}"
+  delta-up:
+    typography: "{typography.caption}" DM Mono
+    textColor: "{colors-semantic.up}"
+  delta-down:
+    typography: "{typography.caption}" DM Mono
+    textColor: "{colors-semantic.down}"
+
+### Card Shell (Dashboard Widgets)
+
+Use the shared Card primitives from `src/components/ui/card.tsx` for all dashboard bento / widget cards. **Every dashboard card uses the same default shell** — padded header + flush inner section with `rounded-t-lg` border (V1, V2, and V3).
+
+card-shell-default:
+  component: "`CardSummary` from `@/components/ui/card`"
+  structure: "CardSummary → CardHeaderSection + CardHeader → CardInset flush → content"
+  outer:
+    backgroundColor: "`bg-surface-header` on shell body — title bar uses `bg-background` on `CardHeaderSection` only"
+    border: "{borders-dark.card}" / "{borders-light.card}"
+    rounded: "{rounded.lg}" 8px
+    padding: "0 on shell — header section carries px-4 py-1.5"
+    layout: "`flex h-full flex-col` — flush inset grows to fill card height in grids"
+    shadow: "{shadows.card-dark}" / "{shadows.card-light}"
+    innerHighlight: "{shadows.inner-subtle}"
+  header:
+    layout: "flex items-center justify-between gap-3 min-h-6 inside `CardHeaderSection`"
+    padding: "`px-4 py-1.5` on `CardHeaderSection` — compact title bar"
+    backgroundColor: "`bg-background` — matches workspace canvas, not card surface"
+    title:
+      typography: "{typography.body-sm}" DM Sans 400
+      textColor: text-muted-foreground
+    icon:
+      size: 14px
+      strokeWidth: 1.5px
+      color: text-foreground/30
+      placement: "inline before title — no bordered icon box"
+    badge:
+      typography: "{typography.caption}" DM Mono
+      implementation: "`CardBadge`"
+    actions:
+      implementation: "`CardHeaderActions` slot — ghost/icon-sm or outline/icon buttons; `CardHeaderLink` for arrow navigation; `CardHeaderMenu` for ⋯ overflow"
+  body-flush-inset:
+    component: "`CardInset flush` (automatic inside `CardSummary`)"
+    style: "Full-bleed inner band: `flex-1 border-t border-border-card bg-surface-header p-0 shadow-inner-subtle` — no `rounded-t-lg` (shell body is already `bg-surface-header` so fill is never cropped at corners)"
+    backgroundColor: "`surface-header` / `surface-sidebar` shell chrome — same as top bar and sidebar"
+    padding: "Content uses `CardInsetContent` (`p-4`) or self-padded cells (`CardMetricCell`)"
+    note: "Solid shell surface — never transparent; title bar stays on canvas background"
+  body-nested-legacy:
+    component: "`CardInset` without flush"
+    use: "Legacy/compact only — do not use for new dashboard cards"
+
+card-shell-example-default:
+```tsx
+<CardSummary header={<CardHeader icon={Shield} title="Security" badge={2} actions={<CardHeaderActions>...</CardHeaderActions>} />}>
+  <CardInsetContent>{/* charts, lists, summary content */}</CardInsetContent>
+</CardSummary>
+```
+
+card-shell-scope:
+  use-for: "dashboard KPI tiles, bento widgets, overview cards, M&E progress cards, data tables wrapped in `CardPanel`, KPI grids"
+  do-not-use-for: "dialogs, popovers, sheets (use sheet/dialog surfaces), form builder preview canvases, semantic alert banners, public/marketing empty states"
+
+card-version-guide:
+  decision-table:
+    - version: "Default shell"
+      component: "`CardSummary`"
+      when: "Custom composition — you own the flush inner section layout"
+    - version: "V1 — Performance KPI"
+      component: "`CardMetricCard`"
+      when: "Two side-by-side metrics with trends and optional sparklines (dashboard Performance-style widgets)"
+    - version: "V2 — Activity KPI"
+      component: "`CardMetricCard`"
+      when: "Same layout as V1 — dual metrics with trends/sparklines (Activity-style widgets)"
+    - version: "V3 — Billing / summary"
+      component: "`CardSummary` + `CardInsetContent` + inset helpers"
+      when: "Inner header row, ring visual, split leading/trailing layout, or padded summary body inside flush section"
+    - version: "Generic panel"
+      component: "`CardPanel`"
+      when: "Tables, lists, forms, charts, side rails, DD panels — any titled content block with optional `bleed` for edge-to-edge tables"
+    - version: "Single KPI tile"
+      component: "`CardSummary` + `CardHeader` + `CardInsetContent` (via `KpiGrid` / `AdminKpiGrid`)"
+      when: "One metric per card in a responsive grid — program, admin, platform, and open-call KPI rows"
+    - version: "Legacy `Card`"
+      component: "`Card` from `@/components/ui/card`"
+      when: "Do not use for new dashboard widgets — legacy compact surfaces only"
+
+card-layout-generic-panel:
+  version: "Generic content panel (tables, lists, forms, charts)"
+  structure: "`CardPanel` — default shell + `CardInsetContent` (p-4) or `bleed` for tables"
+  components:
+    shell: "`CardPanel` — passes `title`, optional `icon`, `badge`, `actions` to `CardHeader`"
+    bleed: "`bleed` prop + `cardInsetBleed()` wrapper for horizontal scroll tables inside flush inset"
+    data-table: "`DataTable` — wraps `CardPanel bleed` automatically when `title` is set"
+  example:
+```tsx
+<CardPanel title="Applications" bleed actions={<Button variant="outline">Export</Button>}>
+  <div className={cardInsetBleed()}>
+    <Table>...</Table>
+  </div>
+</CardPanel>
+```
+
+card-layout-kpi-grid:
+  version: "KPI grid — one card per metric"
+  structure: "`KpiGrid` from `@/components/KpiGrid` — responsive grid of `CardSummary` tiles"
+  components:
+    wrapper: "`KpiGrid` or `AdminKpiGrid` (admin/platform alias)"
+    tile: "`CardSummary` → `CardHeader` (label + optional icon) → `CardInsetContent` (value + optional hint/trend)"
+    columns: "`columns` prop — 2, 3, or 4 on desktop; 2-col on mobile"
+    loading: "`isLoading` — skeleton value/hint per tile"
+  example:
+```tsx
+<KpiGrid
+  columns={4}
+  items={[
+    { label: "Active cohorts", value: 3, hint: "12 total", icon: FolderOpen },
+    { label: "Pending reviews", value: 8, trend: "down" },
+  ]}
+/>
+```
+  not: "Do not use a single divided card for multi-KPI rows — no unified strip pattern"
+
+card-color-hierarchy:
+  shell-body: "`bg-surface-header` on `CardSummary` outer shell — fills full card height below title bar"
+  title-bar: "`bg-background` on `CardHeaderSection` only — workspace canvas (#010102 dark / #f5f6f6 light)"
+  flush-inner: "`bg-surface-header` — same as shell body; `flex-1 min-h-0` stretches in equal-height grids"
+  outer-border: "`border-border-card` + `shadow-[var(--shadow-card)]` + `shadow-inner-subtle` on shell"
+  rule: "Never put title bar on `bg-card` — canvas vs chrome separation is mandatory; shell body must be `bg-surface-header` so short cards do not show cropped fill at rounded corners"
+
+card-layout-v1-v2-dual-metric:
+  version: "KPI / Performance and Activity cards"
+  structure: "`CardMetricCard` — default shell + two-column metric grid in flush inner section"
+  components:
+    shell: "`CardMetricCard` wraps `CardSummary` + `CardMetricGrid`"
+    grid: "`CardMetricGrid` — 2-column split with vertical divider inside flush inset"
+    cell: "`CardMetricCell` — label, optional `CardMetricInfo`, value, `CardMetricTrend`, sparkline slot"
+    sparkline: "`CardMetricSparkline` from `@/components/ui/card-metric-sparkline`"
+    menu: "`CardHeaderMenu` for ⋯ overflow actions"
+  example:
+```tsx
+<CardMetricCard header={<CardHeader icon={Gauge} title="Performance" actions={<CardHeaderActions><CardHeaderMenu items={[...]} /></CardHeaderActions>} />}>
+  <CardMetricCell label="Cache rate" info={<CardMetricInfo label="..." />} value="0.3%" trend={{ direction: "down", label: "22.6%" }} chart={<CardMetricSparkline data={points} />} />
+  <CardMetricCell label="CPU time (P90)" value="1.3 ms" trend={{ direction: "up", label: "51.1%" }} chart={<CardMetricSparkline data={points} />} />
+</CardMetricCard>
+```
+
+card-layout-v3-billing-summary:
+  version: "Billing / Summary card"
+  structure: "`CardSummary` + `CardInsetContent` for padded inner content"
+  components:
+    shell: "`CardSummary` — same default shell as V1/V2"
+    content: "`CardInsetContent` — p-4 wrapper inside flush inset"
+    inset-header: "`CardInsetHeader` — inner title row with info icon and CTA"
+    split: "`CardInsetSplit` — horizontal layout: leading ring/visual + trailing message"
+    ring: "`CardSummaryRing` — circular value ring for summary totals"
+  example:
+```tsx
+<CardSummary header={<CardHeader title="Billing Dashboard" actions={<CardHeaderLink to="/billing" />} />}>
+  <CardInsetContent>
+    <CardInsetHeader title="Billable usage (current period)" info={<CardMetricInfo label="..." />} actions={<Button variant="outline" size="sm">+ Add Alert</Button>} />
+    <CardInsetSplit leading={<CardSummaryRing value="$0.00" />}>
+      <p className="text-body-sm text-foreground/60">No billable usage incurred yet</p>
+    </CardInsetSplit>
+  </CardInsetContent>
+</CardSummary>
+```
+
+### Status Badges
+
+badge-success:
+  backgroundColor: "{colors-semantic.success-subtle}"
+  textColor: "{colors-semantic.success}"
+  typography: "{typography.caption}"
+  rounded: "{rounded.sm}" 6px
+  padding: "2px 8px"
+
+badge-error:
+  backgroundColor: "{colors-semantic.error-subtle}"
+  textColor: "{colors-semantic.error}"
+  typography: "{typography.caption}"
+  rounded: "{rounded.sm}" 6px
+  padding: "2px 8px"
+
+badge-warning:
+  backgroundColor: "{colors-semantic.warning-subtle}"
+  textColor: "{colors-semantic.warning}"
+  typography: "{typography.caption}"
+  rounded: "{rounded.sm}" 6px
+  padding: "2px 8px"
+
+badge-neutral:
+  backgroundColor: "{colors.accent-subtle}"
+  textColor: "{colors.text-muted}"
+  typography: "{typography.caption}"
+  rounded: "{rounded.sm}" 6px
+  padding: "2px 8px"
+
+### Inputs & Forms
+
+search-bar:
+  component: "`SearchBar` from `@/components/SearchBar`"
+  implementation: "Wraps `Input` with embedded Lucide Search icon — use for all search/filter fields in the top bar and page toolbars"
+  rounded: "{rounded.sm}" 6px
+  height: "h-8 (32px)"
+  surface: "border-border-field bg-surface-field shadow-inner-subtle"
+  icon: "Lucide Search 16px strokeWidth 1.5, absolute left-3; transitions to ring color on focus-within"
+  inputPadding: "px-3 pl-9"
+  focus: "focus-visible ring; caret-ring on input; icon color → ring via group-focus-within"
+  topBar: "containerClassName=\"w-full max-w-[480px]\""
+  pageToolbar: "containerClassName=\"max-w-xs\" or \"max-w-sm\" as needed"
+
+text-input-dark:
+  backgroundColor: "{colors-dark.surface-field}"
+  textColor: "{colors-dark.text-primary}"
+  placeholderColor: "{colors-dark.text-muted}"
+  border: "{borders-dark.field}"
+  typography: "{typography.body-sm}"
+  rounded: "{rounded.sm}" 6px
+  padding: "8px 12px"
+  height: 36px
+  focus: "border-color {colors.volt}, box-shadow {shadows.focus}"
+
+text-input-light:
+  backgroundColor: "{colors-light.surface-field}"
+  textColor: "{colors-light.text-primary}"
+  placeholderColor: "{colors-light.text-muted}"
+  border: "{borders-light.field}"
+  typography: "{typography.body-sm}"
+  rounded: "{rounded.sm}" 6px
+  padding: "8px 12px"
+  height: 36px
+  focus: "border-color {colors-light.border-active}, box-shadow {shadows.focus}"
+
+text-input-sm-dark:
+  height: 32px
+  padding: "6px 10px"
+  rounded: "{rounded.sm}" 6px
+
+text-input-lg-dark:
+  height: 44px
+  padding: "10px 14px"
+  rounded: "{rounded.sm}" 6px
+
+### Form Validation States
+
+input-error-dark:
+  border: "1px solid {colors-semantic.error}"
+  focusRing: "0 0 0 2px rgba(238,0,0,0.20)"
+  message:
+    typography: "{typography.caption}" DM Mono
+    textColor: "{colors-semantic.error}"
+    icon: "Lucide AlertCircle 14px strokeWidth 1.5"
+    position: "below input, 8px gap"
+
+input-success-dark:
+  border: "1px solid {colors-semantic.success}"
+  focusRing: "0 0 0 2px rgba(5,177,105,0.20)"
+  message:
+    typography: "{typography.caption}" DM Mono
+    textColor: "{colors-semantic.success}"
+    icon: "Lucide CheckCircle 14px strokeWidth 1.5"
+    position: "below input, 8px gap"
+
+input-warning-dark:
+  border: "1px solid {colors-semantic.warning}"
+  focusRing: "0 0 0 2px rgba(245,166,35,0.20)"
+  message:
+    typography: "{typography.caption}" DM Mono
+    textColor: "{colors-semantic.warning}"
+    icon: "Lucide AlertTriangle 14px strokeWidth 1.5"
+    position: "below input, 8px gap"
+
+### Navigation — Top Bar
+
+top-bar-dark:
+  backgroundColor: "{colors-dark.surface-header}"
+  borderBottom: "{borders-dark.header}"
+  height: 60px
+  padding: "0 20px"
+  innerHighlight: "{shadows.inner-sidebar-dark}"
+  layout: "left cluster | right cluster (search + actions, search right-aligned)"
+
+top-bar-light:
+  backgroundColor: "{colors-light.surface-header}"
+  borderBottom: "{borders-light.header}"
+  height: 60px
+  padding: "0 20px"
+  layout: "left cluster | right cluster (search + actions, search right-aligned)"
+
+top-bar-workspace-dark:
+  workspaceName:
+    typography: "{typography.title-md}" DM Sans 600
+    textColor: "{colors-dark.text-primary}"
+  workspaceLabel:
+    typography: "{typography.caption}" DM Mono
+    textColor: "{colors-dark.text-muted}"
+  chevron: "Lucide ChevronDown 16px strokeWidth 1.5 color text-muted"
+  rounded: "{rounded.sm}" 6px
+  padding: "6px 8px"
+  hover: backgroundColor surface-button
+
+top-bar-workspace-light:
+  workspaceName:
+    textColor: "{colors-light.text-primary}"
+  workspaceLabel:
+    textColor: "{colors-light.text-muted}"
+  hover: backgroundColor surface-button-hover
+
+top-bar-search-dark:
+  implementation: "`SearchBar` with containerClassName=\"w-full max-w-[480px]\""
+  backgroundColor: "{colors-dark.surface-field}"
+  border: "{borders-dark.field}"
+  rounded: "{rounded.sm}" 6px
+  height: 36px (h-8 token)
+  maxWidth: 480px
+  padding: "0 12px"
+  innerHighlight: "{shadows.inner-subtle}"
+  icon: "Lucide Search 16px strokeWidth 1.5 color text-muted left-aligned"
+  placeholder: "Search startups, tasks, cohorts..."
+  placeholderTypography: "{typography.body-sm}"
+  placeholderColor: "{colors-dark.text-muted}"
+  alignment: "centered in top bar flex region beside action cluster"
+  focus: "icon color → ring, caret color → ring (primary blue typing indicator, not border change)"
+
+top-bar-search-light:
+  backgroundColor: "{colors-light.surface-field}"
+  border: "{borders-light.field}"
+  alignment: "centered in top bar flex region beside action cluster"
+
+top-bar-actions-dark:
+  gap: "8px"
+  filterButton:
+    implementation: "`Button variant=\"outline\"` (h-8 rounded-sm)"
+    icon: "Lucide SlidersHorizontal 16px strokeWidth 1.5"
+    label: "Filters"
+    height: 36px (h-8 token)
+    rounded: "{rounded.sm}" 6px
+    hover: backgroundColor surface-button-hover
+  themeToggle:
+    implementation: "`Button variant=\"outline\" size=\"icon\"`"
+    icon: "Lucide Moon / Sun 16px strokeWidth 1.5"
+    width: 36px (size-8)
+    height: 36px (size-8)
+    rounded: "{rounded.sm}" 6px
+    hover: backgroundColor surface-button-hover
+  notificationBell:
+    implementation: "`Button variant=\"outline\" size=\"icon\"`"
+    icon: "Lucide Bell 16px strokeWidth 1.5"
+    width: 36px (size-8)
+    height: 36px (size-8)
+    rounded: "{rounded.sm}" 6px
+    hover: backgroundColor surface-button-hover
+    badge:
+      backgroundColor: "{colors-semantic.error}"
+      size: 6px
+      rounded: "{rounded.xs}" 2px
+      position: "top-right of icon"
+  primaryCTA:
+    implementation: "`Button variant=\"ink\"` with optional `asChild` + `Link` for href actions"
+    label: "Route-specific (e.g. New user, New template, Add membership) — registered per page via TopBarActionContext"
+    icon: "Lucide Plus 16px strokeWidth 1.5"
+    typography: "{typography.button}"
+    backgroundColor: "{colors-base.ink-soft}" #171717 light / #ededed dark
+    textColor: "var(--background)" #f5f6f6 light / #010102 dark
+    rounded: "{rounded.sm}" 6px
+    padding: "8px 14px"
+    height: 36px (h-8 token)
+    hover: opacity 0.88
+    visibility: "hidden when the active route registers no action"
+    note: "Inverted neutral ink-soft — not primary blue. Page-level header CTAs are removed; this button is the single primary action per view."
+
+top-bar-actions-light:
+  filterButton:
+    textColor: "{colors-light.text-secondary}"
+    backgroundColor: "{colors-light.surface-button}"
+    border: "{borders-light.button}"
+    hover: backgroundColor surface-button-hover
+  themeToggle:
+    backgroundColor: "{colors-light.surface-button}"
+    border: "{borders-light.button}"
+    hover: backgroundColor surface-button-hover
+  notificationBell:
+    backgroundColor: "{colors-light.surface-button}"
+    border: "{borders-light.button}"
+    hover: backgroundColor surface-button-hover
+  primaryCTA:
+    backgroundColor: "{colors-base.ink-soft}" #171717 light / #ededed dark
+    textColor: "var(--background)" #f5f6f6 light / #010102 dark
+    note: "Inverted neutral ink-soft — not primary blue"
+
+### Navigation — Sub-Nav Tabs
+
+sub-nav-dark:
+  backgroundColor: "{colors-dark.bg}"
+  borderBottom: "{borders-dark.header}"
+  height: 40px
+  padding: "0 20px"
+  gap: "24px"
+
+sub-nav-light:
+  backgroundColor: "{colors-light.bg}"
+  borderBottom: "{borders-light.header}"
+  height: 40px
+  padding: "0 20px"
+  gap: "24px"
+
+sub-nav-tab-default-dark:
+  typography: "{typography.body-sm}" DM Sans 400
+  textColor: "{colors-dark.text-secondary}"
+  backgroundColor: transparent
+  height: 40px
+  borderBottom: none
+  hover: textColor text-primary
+
+sub-nav-tab-default-light:
+  textColor: "{colors-light.text-secondary}"
+  hover: textColor text-primary
+
+sub-nav-tab-active-dark:
+  typography: "{typography.body-sm}" DM Sans 600
+  textColor: "{colors-dark.text-primary}"
+  backgroundColor: transparent
+  height: 40px
+  borderBottom: "2px solid {colors.volt}" #C8F000
+
+sub-nav-tab-active-light:
+  textColor: "{colors-light.text-primary}"
+  borderBottom: "2px solid {colors.volt}" #C8F000
+
+### Navigation — Sidebar
+
+sidebar-dark:
+  backgroundColor: "{colors-dark.surface-sidebar}"
+  borderRight: "{borders-dark.sidebar}"
+  width: 244px
+  padding: "12px"
+  innerHighlight: "{shadows.inner-sidebar-dark}"
+
+sidebar-light:
+  backgroundColor: "{colors-light.surface-sidebar}"
+
+sidebar-header-dark:
+  containerBackgroundColor: "sidebar-accent" #141516 (on SidebarMenuButton, same as nav hover bg)
+  padding: "12px"
+
+sidebar-header-light:
+  containerBackgroundColor: "sidebar-accent" #ffffff (on SidebarMenuButton, same as nav hover bg)
+
+sidebar-footer-dark:
+  containerBackgroundColor: "sidebar-accent" #141516 (on NavUser SidebarMenuButton, same as nav hover bg)
+  padding: "12px"
+
+sidebar-footer-light:
+  containerBackgroundColor: "sidebar-accent" #ffffff (on NavUser SidebarMenuButton, same as nav hover bg)
+
+sidebar-section-label-dark:
+  typography: "{typography.label}" DM Mono
+  textColor: "{colors-dark.text-muted}"
+  padding: "6px 8px"
+  marginTop: "12px"
+
+sidebar-section-label-light:
+  textColor: "{colors-light.text-muted}"
+
+sidebar-nav-item-default-dark:
+  backgroundColor: transparent
+  textColor: "sidebar-foreground/60" (opacity fraction)
+  typography: "{typography.body-sm}" DM Sans 400
+  iconColor: "sidebar-foreground/30" (opacity fraction)
+  iconSize: 16px
+  rounded: "{rounded.sm}" 6px
+  padding: "6px 8px"
+  height: 32px
+  gap: "8px"
+
+sidebar-nav-item-default-light:
+  textColor: "sidebar-foreground/60" (opacity fraction)
+  iconColor: "sidebar-foreground/30" (opacity fraction)
+
+sidebar-nav-item-hover-dark:
+  backgroundColor: "{colors-dark.surface-button}"
+  textColor: "sidebar-foreground" (full opacity)
+  iconColor: no change on hover
+
+sidebar-nav-item-hover-light:
+  backgroundColor: "{colors-light.surface-button-hover}"
+  textColor: "sidebar-foreground" (full opacity)
+  iconColor: no change on hover
+
+sidebar-nav-item-active-dark:
+  backgroundColor: "{colors-base.ink-soft}" #ededed
+  textColor: "{colors-dark.bg}" #010102
+  iconColor: "{colors-dark.bg}" #010102
+  fontWeight: 600
+  rounded: "{rounded.sm}" 6px
+  note: "Inverted neutral — not primary blue"
+
+sidebar-nav-item-active-light:
+  backgroundColor: "{colors-base.ink-soft}" #171717
+  textColor: "{colors-light.bg}" #f5f6f6
+  iconColor: "{colors-light.bg}" #f5f6f6
+  fontWeight: 600
+  note: "Inverted neutral — not primary blue"
+
+### Data Table
+
+table-header-dark:
+  backgroundColor: "{colors-dark.surface-card}"
+  textColor: "{colors-dark.text-secondary}"
+  typography: "{typography.label}" DM Mono
+  borderBottom: "{borders-dark.card}"
+  padding: "12px 16px"
+  height: 40px
+
+table-header-light:
+  backgroundColor: "{colors-light.surface-card}"
+  textColor: "{colors-light.text-secondary}"
+  typography: "{typography.label}" DM Mono
+  borderBottom: "{borders-light.card}"
+  padding: "12px 16px"
+  height: 40px
+
+table-row-dark:
+  backgroundColor: transparent
+  textColor: "{colors-dark.text-primary}"
+  typography: "{typography.body-sm}"
+  borderBottom: "{borders-dark.divider}"
+  padding: "12px 16px"
+  height: 48px
+  hover: backgroundColor surface-row-hover
+  token: "bg-surface-row-hover / hover:bg-surface-row-hover"
+  minWidth: 920px
+
+table-row-light:
+  backgroundColor: transparent
+  textColor: "{colors-light.text-primary}"
+  typography: "{typography.body-sm}"
+  borderBottom: "{borders-light.divider}"
+  padding: "12px 16px"
+  height: 48px
+  hover: backgroundColor surface-row-hover
+  token: "bg-surface-row-hover / hover:bg-surface-row-hover"
+  note: "#f8f9f9 — subtle dimmed contrast on white card surfaces"
+  minWidth: 920px
+
+### Data Table — Row Actions Column
+
+Use `TableRowActions` (`src/components/TableRowActions.tsx`) for every table actions column.
+
+table-row-actions-single:
+  when: "Exactly one row action"
+  control: "Ghost icon button (`variant=\"ghost\"` `size=\"icon-sm\"`)"
+  icon: "Lucide 14–16px strokeWidth 1.5 — the action's semantic icon"
+  label: "Accessible via `aria-label` and `title` only — no visible text in the cell"
+  note: "Never render a text button or labeled outline button for a lone table action"
+
+table-row-actions-multiple:
+  when: "Two or more row actions"
+  trigger: "Ghost icon button with Lucide `MoreHorizontal` 16px — 3-dot overflow menu"
+  menu: "shadcn `DropdownMenu` aligned end"
+  items: "Text labels only — no icons inside menu items"
+  itemTypography: "{typography.body-sm}" DM Sans — `text-sm` (14px), not `text-xs`"
+  itemHeight: "min-h-8 (32px) — match `SelectItem` and dashboard control density"
+  itemPadding: "px-2.5 py-1.5 rounded-sm"
+  itemHover: "focus:bg-surface-row-hover focus:text-foreground"
+  destructive: "Use `variant=\"destructive\"` on destructive menu items"
+  note: "Never render multiple inline icon buttons in the same actions cell"
+
+table-row-actions-rules:
+  - "One action → icon button only"
+  - "Multiple actions → 3-dot menu with text labels"
+  - "Never mix icon buttons and overflow menu in the same cell"
+  - "Column header: `Actions` (DM Mono label typography)"
+  - "Right-align the actions cell when the table has numeric or status columns beside it"
+
+### Dropdown & Overflow Menus
+
+dropdown-menu-dark:
+  surface: "rounded-lg border-border-card bg-popover shadow-[var(--shadow-card)]"
+  padding: "p-1 on content container"
+  item:
+    typography: "{typography.body-sm}" DM Sans — `text-sm` (14px)
+    height: "min-h-8"
+    padding: "px-2.5 py-1.5"
+    rounded: "{rounded.sm}" 6px
+    hover: "focus:bg-surface-row-hover focus:text-foreground"
+  label:
+    typography: "{typography.label}" DM Mono — `font-mono text-[12px] text-muted-foreground`
+  note: "Match `SelectItem` / `SelectContent` tokens — do not use shadcn default `text-xs` menu items in the app shell"
+
+### Toast & Notification
+
+toast-container-dark:
+  backgroundColor: "{colors-dark.surface-card-alt}"
+  border: "{borders-dark.card}"
+  rounded: "{rounded.sm}" 6px
+  padding: "16px"
+  width: 360px
+  position: "bottom-right, 32px offset"
+  shadow: "{shadows.card-dark}"
+  animation: "translateY(8px) opacity(0) → translateY(0) opacity(1) 200ms ease-in-out"
+
+toast-container-light:
+  backgroundColor: "{colors-light.surface-card-alt}"
+  border: "{borders-light.card}"
+  rounded: "{rounded.sm}" 6px
+  padding: "16px"
+  width: 360px
+  shadow: "{shadows.card-light}"
+
+toast-success:
+  borderLeft: "2px solid {colors-semantic.success}"
+  icon: "Lucide CheckCircle 20px strokeWidth 1.5 color semantic-success"
+  titleTypography: "{typography.title-md}" DM Sans 600
+  descTypography: "{typography.body-sm}" DM Sans 400
+
+toast-error:
+  borderLeft: "2px solid {colors-semantic.error}"
+  icon: "Lucide XCircle 20px strokeWidth 1.5 color semantic-error"
+  titleTypography: "{typography.title-md}" DM Sans 600
+  descTypography: "{typography.body-sm}" DM Sans 400
+
+toast-warning:
+  borderLeft: "2px solid {colors-semantic.warning}"
+  icon: "Lucide AlertTriangle 20px strokeWidth 1.5 color semantic-warning"
+  titleTypography: "{typography.title-md}" DM Sans 600
+  descTypography: "{typography.body-sm}" DM Sans 400
+
+toast-info:
+  borderLeft: "2px solid {colors.volt}"
+  icon: "Lucide Info 20px strokeWidth 1.5 color volt"
+  titleTypography: "{typography.title-md}" DM Sans 600
+  descTypography: "{typography.body-sm}" DM Sans 400
+
+### Page Header (Workspace Canvas)
+
+Use `PageHeader` from `src/components/PageHeader.tsx` for every route-level workspace screen — admin, platform, program, and feature pages. Do not hand-roll page title markup.
+
+page-header:
+  component: "`PageHeader` from `@/components/PageHeader`"
+  layout: "icon cluster (left) | optional action slot (right)"
+  wrapper: "`<header>` flex `items-start justify-between gap-4`"
+  noDivider: true
+  noSubtitle: true
+
+page-header-icon:
+  container: "`h-8 w-8 rounded-sm border border-border-icon bg-surface-icon`"
+  icon: "Lucide 16px strokeWidth 1.5 color text-foreground/30"
+  alignment: "`shrink-0`; icon row uses `items-center`"
+
+page-header-text:
+  title:
+    typography: "{typography.title-md}" DM Sans 500
+    textColor: text-primary
+    copy: "Short descriptive phrase — not the sub-nav tab label; not a long subtitle"
+
+page-header-action:
+  when: "Optional inline header CTA — prefer top-bar registered action for primary page actions"
+  slot: "`action` prop (ReactNode)"
+
+page-header-program:
+  titleExamples: "Program health, Applicant intake, Reporting queue, Payout obligations"
+  icon: "Semantic Lucide icon per page (e.g. `LayoutDashboard`, `Megaphone`, `FileText`)"
+
+page-header-admin:
+  titleExamples: "Profiles, Memberships, Templates, Settings"
+  alias: "`AdminPageHeader` re-exports `PageHeader` — prefer `PageHeader` for new pages"
+
+### Empty State
+
+empty-state-page-with-cta:
+  layout: "centered vertical stack"
+  maxWidth: 400px
+  icon: "Lucide 40px strokeWidth 1.5 color text-muted"
+  titleTypography: "{typography.title-lg}" DM Sans 600
+  titleColor: text-primary
+  descTypography: "{typography.body}" DM Sans 400
+  descColor: text-secondary
+  cta: button-primary
+  gap: "24px between elements"
+
+empty-state-page-no-cta:
+  layout: "centered vertical stack"
+  maxWidth: 400px
+  icon: "Lucide 40px strokeWidth 1.5 color text-muted"
+  titleTypography: "{typography.title-lg}" DM Sans 600
+  titleColor: text-primary
+  descTypography: "{typography.body}" DM Sans 400
+  descColor: text-secondary
+  secondaryMessage:
+    typography: "{typography.body-sm}" DM Sans 400
+    textColor: text-muted
+  gap: "24px between elements"
+
+empty-state-table:
+  layout: "centered inside table body"
+  height: 200px
+  icon: "Lucide 24px strokeWidth 1.5 color text-muted"
+  messageTypography: "{typography.body-sm}" DM Sans 400
+  messageColor: text-muted
+  clearFilterLink:
+    typography: "{typography.body-sm}" DM Sans 600
+    textColor: volt (dark) / text-primary (light)
+
+empty-state-widget:
+  layout: "centered inside card"
+  icon: "Lucide 20px strokeWidth 1.5 color text-muted"
+  messageTypography: "{typography.caption}" DM Mono
+  messageColor: text-muted
+
+### Skeleton / Loading States
+
+skeleton-shared-dark:
+  baseColor: "{colors-dark.surface-card}"
+  animation: "opacity 1.0 → 0.5 → 1.0 1500ms ease-in-out infinite"
+  note: "Functional exception to infinite animation rule"
+  reducedMotion: "static, no pulse"
+
+skeleton-shared-light:
+  baseColor: "{colors-light.surface-card}"
+  animation: "opacity 1.0 → 0.5 → 1.0 1500ms ease-in-out infinite"
+
+skeleton-text:
+  heading: "width 60%, height 20px, rounded.xs 2px"
+  body-full: "width 100%, height 14px, rounded.xs 2px"
+  body-short: "width 75%, height 14px, rounded.xs 2px"
+  caption: "width 40%, height 11px, rounded.xs 2px"
+
+skeleton-card:
+  container: "width 100%, rounded.lg 8px"
+  icon: "24x24px, rounded.xs 2px"
+  title: "width 50%, height 16px, rounded.xs 2px"
+  body-full: "width 100%, height 14px, rounded.xs 2px"
+  body-short: "width 70%, height 14px, rounded.xs 2px"
+  cta: "Button variant=\"ink\" (h-8, rounded-sm)"
+
+skeleton-table:
+  header: "width 100%, height 40px, rounded none"
+  row: "width 100%, height 48px, rounded none"
+  cell-full: "width 60%, height 14px, rounded.xs 2px"
+  cell-short: "width 30%, height 14px, rounded.xs 2px"
+
+### Accent Graphic Element
+
+accent-square:
+  width: 8px
+  height: 8px
+  backgroundColor: "{colors.volt}"
+  borderRadius: "{rounded.none}" 0px
+
+### Dividers
+
+divider-dark:
+  height: 0.5px
+  backgroundColor: "rgba(255, 255, 255, 0.04)"
+
+divider-light:
+  height: 0.5px
+  backgroundColor: "#E8E8E4"
+
+divider-rules:
+  allowed: "Table row borders (`divide-y divide-border-card`), card inset borders (`border-t border-border-card`), table header bottom borders, and semantic component boundaries only"
+  forbidden: "Decorative `border-b` / `<hr>` between unrelated page blocks — e.g. search bars above `CardPanel`, KPI grids above tables, or toolbar rows above card shells. Rely on `{layout.section-gap}` / `gap-3` spacing instead"
+  note: "Never insert a divider randomly. If two surfaces are siblings on the canvas, separate them with spacing — not a hairline"
+
+### Code / Mono Block
+
+code-block:
+  backgroundColor: "{colors-dark.surface-card-alt}"
+  textColor: "{colors-dark.text-primary}"
+  typography: "{typography.mono}"
+  rounded: "{rounded.lg}" 8px
+  padding: "16px"
+  border: "{borders-dark.card}"
+
+---
+
+## Motion & Animation
+
+motion:
+  ease-default: linear
+  ease-in-out: ease-in-out
+  duration-fast: 150ms
+  duration-base: 200ms
+  duration-slow: 300ms
+
+### Rules
+- `linear` or `ease-in-out` only — no bounce, no spring physics
+- 150–250ms for interactions, up to 300ms for page transitions
+- Elements slide or fade in — no scale pops, no float-in effects
+- No `animation-iteration-count: infinite` except skeleton pulse (functional exception)
+- Always respect `prefers-reduced-motion`
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+```
+
+---
+
+## Icons
+
+library: Lucide
+strokeWidth: 1.5px
+size-default: 16px
+size-large: 20px
+size-display: 24px
+size-empty-state: 40px
+strokeLinecap: square
+strokeLinejoin: miter
+fill: none
+color: inherit
+
+### Size Rules
+- 16px — all UI icons inside buttons, nav items, table cells, badges
+- 20px — toast icons, card header icons
+- 24px — empty state table, display contexts
+- 40px — page-level empty state hero icons
+
+---
+
+## Do's and Don'ts
+
+### Do
+- Use inverted neutral tokens for top bar `+ New` CTA and sidebar active state — not primary blue
+- Use primary blue exclusively for brand mark, primary CTA, focus rings, and link emphasis
+- Use `{rounded.lg}` 8px for large surfaces (cards, panels) and `{rounded.sm}` 6px for small controls (buttons, search fields, badges, inputs, icon boxes)
+- Use `{shadows.card-dark}` and `{shadows.card-light}` on all dashboard cards
+- Use `{shadows.inner-subtle}` as a top-edge highlight on dark elevated surfaces
+- Render all numeric data and KPI values in `{typography.number}` DM Mono
+- Use `{typography.label}` and `{typography.caption}` DM Mono for section labels, status tags, table headers, footer labels, and sidebar section labels — sentence case, no extra letter-spacing
+- Use `surface-row-hover` (`--surface-row-hover`) for table row and selectable card hovers — not `surface-button-hover`
+- Apply `{rounded.none}` 0px to the logo mark and accent squares
+- Use `{colors-semantic.up}` and `{colors-semantic.down}` for KPI icons and chart legends only
+- Use `{colors-semantic.success}` for success buttons and positive UI badge states
+- Use `{colors-semantic.error}` for the notification badge — `{rounded.xs}` 2px, never circular
+- Set all headlines sentence-case with negative letter-spacing
+- Keep primary blue scarce — one primary blue moment per viewport section maximum
+- Use `TableRowActions` in data table action columns — single action = icon button; multiple actions = 3-dot text menu (no icons in menu)
+- Use `PageHeader` from `@/components/PageHeader` for all workspace route titles — icon box + short title only
+- Use `CardSummary` + `CardHeader` + flush inner section from `@/components/ui/card` for all dashboard widget cards — mandatory header; V1/V2 use `CardMetricCard`, V3 uses `CardInsetContent` + inset helpers, generic content uses `CardPanel`, multi-KPI rows use `KpiGrid` (one `CardSummary` per metric)
+- Never use a unified divided strip inside one card for KPI rows
+- Never hand-roll `rounded-lg border border-border-card bg-card` for dashboard widgets — use shared Card primitives
+
+### Don't
+- Don't use primary blue as the sidebar active state background — use inverted neutral
+- Don't use primary blue as the top bar primary CTA background — use inverted neutral
+- Don't use primary blue as a sub-nav tab fill — bottom border only
+- Don't use `{rounded.full}` on buttons or badges — progress bars only
+- Don't exceed `{rounded.lg}` 8px on any element
+- Don't add blur shadows beyond the documented card shadow tokens
+- Don't use gradients anywhere
+- Don't use semantic colors as button backgrounds or decorative fills
+- Don't use `{colors-semantic.up}` and `{colors-semantic.success}` interchangeably
+- Don't set body text in DM Mono
+- Don't render multiple inline icon buttons in a table actions column — use the 3-dot overflow menu
+- Don't put icons inside table row action menu items — text labels only
+- Don't use text or outline buttons for a single table row action — use a lone ghost icon button
+- Don't apply `uppercase` or wide tracking to DM Mono — the `uppercase` utility is neutralized in `src/index.css`
+- Don't use `border-radius: 50%` — circles banned in brand system
+- Don't use `{colors-semantic.warning-soft}` or `{colors-semantic.error-soft}` on dark surfaces — use subtle alpha variants
+- Don't render the notification badge as a circle
+- Don't hand-roll page title headers — no custom `<header>` title stacks, dividers under titles, or page subtitles/description lines beneath the h1
+- Don't insert random dividers between page blocks — no `border-b` under search bars, KPI rows, or toolbars above `CardPanel` / table shells; use `gap-3` section spacing on the page stack instead
+- Don't hand-roll dashboard card shells — no ad-hoc `rounded-lg border border-border-card bg-card` wrappers for bento/widget cards; use `Card` primitives with `CardHeader` always present
+
+---
+
+## Responsive Behavior
+
+### Breakpoints
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Mobile | < 640px | Single-column; sidebar collapses to bottom tab bar; top bar search collapses to icon; KPI cards 1-up; table horizontally scrollable |
+| Tablet | 640–1024px | Sidebar collapses to 56px icon-only; 2-up card grids; display-xl at 40px |
+| Desktop | 1024–1280px | Full sidebar 244px; 3-up card grids; display-xl at 56px |
+| Wide | > 1280px | Full-width bento grid; no content cap |
+
+### Touch Targets
+- All buttons: minimum `h-8` (32px) — dashboard density
+- Icon buttons: `size="icon"` (size-8 / 32px); `size="icon-sm"` (size-8 / 32px) in shell contexts
+- Text inputs: 36px default, 32px compact, 44px large
+- Table rows: 48px — comfortable tap zone
+- Nav items: 32px height sidebar, 40px sub-nav tabs
+
+### Collapsing Strategy
+- Sidebar: 244px → 56px icon-only at tablet → bottom tab bar on mobile
+- Top bar search: full width → icon-only on mobile, expands on tap
+- Card grids: 4-up KPI → 2-up → 1-up
+- Data tables: horizontally scrollable below 768px, first column frozen
+- Display type: `display-xl` 56px → `display-lg` 40px → `display-md` 28px on mobile
+
+---
+
+## Iteration Guide
+
+1. Reference all tokens by key — never inline hex or hardcode any spec (size, spacing, color, radius, shadow) not defined in this document. Never hardcode any color value — always use global reused CSS tokens (e.g. bg-ink-soft, shadow-inner-subtle, border-border-field, bg-surface-row-hover). All colors must be defined as CSS custom properties in `src/index.css` and referenced via Tailwind theme mappings (`--surface-row-hover`, `--border-card`, etc.).
+2. All buttons use `Button` with dashboard shell sizing (`h-8`, `rounded-sm`). Use `variant="ink"` for inverted-neutral primary actions; `variant="outline"` for secondary; `variant="default"` for primary blue accent only.
+3. All search fields use `SearchBar` (`h-8`, `rounded-sm`) — do not hand-roll search wrappers or external Search icons.
+4. Large surfaces default to `{rounded.lg}` 8px — small controls default to `{rounded.sm}` 6px
+5. All dashboard cards carry `{shadows.card-dark}` or `{shadows.card-light}` — no exceptions
+6. New app shell CTAs use inverted neutral — primary blue is for brand mark, primary CTA, focus rings, and link emphasis only
+7. New data displays: DM Mono for values, DM Sans for labels
+8. Dark mode is the primary design surface — light mode is a direct inversion
+9. Semantic colors at text/icon level only — never as fills on interactive elements
+10. New status states use the four documented badges — success / error / warning / neutral
+11. Elevation = surface ladder + hairline borders — not color steps alone
+12. Variants (hover, active, disabled, focus) live as separate component entries
+13. Run contrast checks on all new text/background pairs
+14. Dashboard density spacing applies inside the app shell — default density for empty states and onboarding only
+15. Navigation hierarchy: top bar → sub-nav tabs → sidebar — never flatten or merge these layers
+16. Skeleton pulse is the only permitted infinite animation — functional exception
+17. Route-level page titles use `PageHeader` — Lucide icon in `surface-icon` box + short descriptive h1; no program tag or subtitle row
+18. Dashboard widget cards use `Card` shell — `CardHeader` (title + optional icon, badge, actions) + `CardBody` (plain) or `CardInset` (nested solid panel); never skip the header
+19. Dashboard widget cards use shared Card primitives from `@/components/ui/card` — `CardSummary` default shell; V1/V2 → `CardMetricCard`; V3 → `CardInsetContent` + inset helpers; tables/lists/forms → `CardPanel`; KPI rows → `KpiGrid` (`CardSummary` per tile); never hand-roll card borders on dashboard surfaces; never use a unified KPI strip inside one card
+
+---
+
+## Known Gaps
+
+- Sidebar collapsed state (56px icon-only) component not yet fully specified
+- Mobile navigation pattern (bottom tab bar) not yet defined
+- Command palette (⌘K expanded state) not yet defined — search bar no longer shows a ⌘K shortcut badge
+- Notification panel (expanded bell dropdown) not yet defined
+- Workspace switcher dropdown (chevron expanded state) not yet defined
+- Progress bar component not yet defined — uses `{rounded.full}` as the only permitted pill shape
+- CTA band and footer components not yet updated to dashboard density
+- Print stylesheet not in scope
+

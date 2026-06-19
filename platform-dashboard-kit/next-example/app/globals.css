@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "../../src/styles/platform-tokens.css";
+
+@source "../../src/**/*.{ts,tsx}";
